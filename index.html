@@ -4,47 +4,46 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modelos 3D</title>
+<meta name="color-scheme" content="light dark">
+<title>Modelos</title>
 <style>
-  :root{--bg:#f4f5f7;--card:#fff;--ink:#1d2430;--mut:#5b6575;--acc:#2b6cb0;--line:#e2e6ec}
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{padding:28px 20px 8px;max-width:980px;margin:auto}
-  h1{margin:0;font-size:24px}
-  header p{margin:4px 0 0;color:var(--mut)}
-  main{max-width:980px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-  a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;color:inherit;text-decoration:none;transition:box-shadow .15s,border-color .15s}
-  a.card:hover{border-color:var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.08)}
-  .tag{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);background:#e8f0fa;border-radius:999px;padding:2px 9px}
-  .card h2{margin:0;font-size:17px}
-  .card p{margin:0;color:var(--mut);font-size:14px}
-  .meta{margin-top:auto;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
-  .go{color:var(--acc);font-weight:600}
-  footer{max-width:980px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
+  :root{--bg:#fafafa;--fg:#111;--mut:#8a8a8a;--line:#e8e8e8;--hov:#f0f0f0}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0d0e;--fg:#f2f2f2;--mut:#7c7c80;--line:#232326;--hov:#17171a}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--fg);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:720px;padding:12vh 24px 48px}
+  h1{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  .big{font-size:clamp(34px,6vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:10px 0 44px}
+  ul{list-style:none;padding:0;border-top:1px solid var(--line)}
+  li a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:22px 10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .15s,padding .2s}
+  li a:hover{background:var(--hov);padding-left:16px}
+  .t{font-size:19px;font-weight:550;letter-spacing:-.01em}
+  .c{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)}
+  .d{grid-column:1/-1;color:var(--mut);font-size:14px;max-width:56ch}
+  .arr{transition:transform .2s}
+  li a:hover .arr{transform:translateX(4px)}
+  footer{margin-top:40px;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
-<header>
-  <h1>Modelos 3D</h1>
-  <p>Visores interactivos de proyectos. Funcionan en computador, tablet y celular.</p>
-</header>
-<main id="lista"></main>
-<footer>Modelos referenciales: no reemplazan los planos de ingeniería.</footer>
+<div class="wrap">
+  <h1>Visores 3D</h1>
+  <div class="big">Modelos</div>
+  <ul id="lista"></ul>
+  <footer>Modelos referenciales · no reemplazan los planos de ingeniería</footer>
+</div>
 <script>
-// Para agregar un modelo: sube su carpeta con un index.html y agrega una entrada aquí.
+// Para agregar un modelo: sube su carpeta con un index.html y agrega una línea aquí.
 const MODELOS=[
-  {ruta:'phb-v1/', titulo:'Los Laureles · Pajonal (PHB)', tag:'Habilitación y urbanización',
-   desc:'Terreno del levantamiento 01-12-2026 con ortofoto, edificios E1–E3, modelo Civil 3D (calzadas, soleras, veredas), muros TEM con tirantes y soil nailing ejecutados. Presets: situación actual, con proyecto y habilitación.',
-   fecha:'17-12-2026'},
-  {ruta:'alternativas-trazado/', titulo:'Alternativas de trazado vial', tag:'Vialidad',
-   desc:'Comparación de ejes por tramo sobre relieve real con imagen satelital: PK, perfil longitudinal, medición de distancias y pendientes, coordenadas UTM. Incluye KMZ para Google Earth.',
-   fecha:'16-12-2026'},
+  {ruta:'phb-v1/',      titulo:'Los Laureles · Pajonal', desc:'Habilitación y urbanización: terreno 01-12-2026, edificios, Civil 3D, muros TEM y soil nailing.', fecha:'17·12·2026'},
+  {ruta:'chiuchiu-v1/', titulo:'Chiu Chiu',              desc:'Alternativas de trazado vial sobre relieve real: ejes, PK, perfiles y KMZ.',                     fecha:'16·12·2026'},
 ];
 const L=document.getElementById('lista');
-for(const m of MODELOS){ const a=document.createElement('a'); a.className='card'; a.href=m.ruta;
-  a.innerHTML=`<span class="tag"></span><h2></h2><p></p><div class="meta"><span></span><span class="go">Abrir visor →</span></div>`;
-  a.querySelector('.tag').textContent=m.tag; a.querySelector('h2').textContent=m.titulo; a.querySelector('p').textContent=m.desc; a.querySelector('.meta span').textContent='Actualizado '+m.fecha;
-  L.appendChild(a); }
+for(const m of MODELOS){ const li=document.createElement('li'), a=document.createElement('a'); a.href=m.ruta;
+  a.innerHTML='<span class="t"></span><span class="c"></span><span class="d"></span>';
+  a.querySelector('.t').innerHTML=''; a.querySelector('.t').append(m.titulo+' '); const ar=document.createElement('span'); ar.className='arr'; ar.textContent='→'; a.querySelector('.t').append(ar);
+  a.querySelector('.c').textContent='/'+m.ruta.replace(/\/$/,'')+' · '+m.fecha; a.querySelector('.d').textContent=m.desc;
+  li.appendChild(a); L.appendChild(li); }
 </script>
 </body>
 </html>
